@@ -1,6 +1,6 @@
-# 💹 Financial RAG Application
+# 💹 Real-Time Financial Advisory System Using Retrieval-Augmented Generation
 
-A financial RAG (Retrieval-Augmented Generation) application with real-time market data, AI-powered Q&A, portfolio tracking, and a full authentication backend.
+A comprehensive financial RAG (Retrieval-Augmented Generation) application with real-time market data, AI-powered Q&A, PDF bank statement analysis, portfolio tracking, and a full authentication backend.
 
 ---
 
@@ -8,8 +8,8 @@ A financial RAG (Retrieval-Augmented Generation) application with real-time mark
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/VedantSawaleshwarkar/financial-rag.git
-cd financial-rag
+git clone https://github.com/Rohan-Shedage/Real-Time-Financial-Advisory-System-Using-Retrieval--Augmented-Generation.git
+cd Real-Time-Financial-Advisory-System-Using-Retrieval--Augmented-Generation
 
 # 2. First-time setup (installs Python + Node dependencies)
 setup.bat
@@ -44,8 +44,8 @@ If `setup.bat` doesn't work, follow these steps manually:
 
 ### Step 1 — Clone the repository
 ```bash
-git clone https://github.com/VedantSawaleshwarkar/financial-rag.git
-cd financial-rag
+git clone https://github.com/Rohan-Shedage/Real-Time-Financial-Advisory-System-Using-Retrieval--Augmented-Generation.git
+cd Real-Time-Financial-Advisory-System-Using-Retrieval--Augmented-Generation
 ```
 
 ### Step 2 — Set up the Python backend
@@ -56,7 +56,7 @@ python -m venv venv
 # Activate it (Windows)
 venv\Scripts\activate
 
-# Install all Python dependencies (includes bcrypt, PyJWT for auth)
+# Install all Python dependencies (includes FastAPI, ChromaDB, PyMuPDF)
 pip install -r requirements.txt
 ```
 
@@ -105,7 +105,20 @@ start-frontend.bat
 
 ---
 
-## 🔐 Auth API Endpoints (New)
+## 🚀 Features
+
+- 📊 **Real-time market data** — NIFTY50, SENSEX, Gold, Crude Oil, USD/INR, Silver via `yfinance`
+- 🤖 **AI-powered Q&A** — Financial queries using RAG with Groq LLaMA 3
+- 📄 **Bank Statement Analysis** — Upload PDFs, parse text via `PyMuPDF`, store embeddings in `ChromaDB`, and ask questions about your balance and transactions!
+- 🔐 **Full auth system** — signup/login with hashed passwords & JWT tokens (SQLite)
+- 💼 **Portfolio tracker** — with P&L calculations
+- 📈 **Interactive price charts** — Historical data visualization
+- 🧠 **Economic indicators dashboard**
+- 🌙 **Terminal-style dark UI**
+
+---
+
+## 🔐 Auth API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -113,7 +126,7 @@ start-frontend.bat
 | `POST` | `/auth/login` | Login and receive JWT token |
 | `GET` | `/auth/me` | Get current user info (requires token) |
 
-Credentials are stored securely in a local **SQLite database** (`users.db`) with **bcrypt** password hashing. The `users.db` file is created automatically on first run — you don't need to do anything.
+Credentials are stored securely in a local **SQLite database** (`users.db`) with **bcrypt** password hashing. The `users.db` file is created automatically on first run.
 
 ---
 
@@ -126,20 +139,10 @@ Credentials are stored securely in a local **SQLite database** (`users.db`) with
 | `GET` | `/history/{symbol}` | Historical price data |
 | `GET` | `/symbols` | Available symbols |
 | `GET` | `/top-stocks` | Top stocks list |
-| `POST` | `/ask` | Ask AI financial questions |
+| `POST` | `/ask` | Ask general AI financial questions |
+| `POST` | `/ask-pdf` | Ask questions specifically about uploaded bank statements |
+| `POST` | `/upload-pdf`| Upload a PDF statement into the ChromaDB vector store |
 | `GET` | `/test` | Health check |
-
----
-
-## 🚀 Features
-
-- 📊 Real-time market data — NIFTY50, SENSEX, Gold, Crude Oil, USD/INR, Silver
-- 🤖 AI-powered Q&A using RAG with Groq LLaMA 3
-- 🔐 Full auth system — signup/login with hashed passwords & JWT tokens
-- 💼 Portfolio tracker with P&L calculations
-- 📈 Interactive price charts with historical data
-- 🧠 Economic indicators dashboard
-- 🌙 Terminal-style dark UI
 
 ---
 
@@ -152,5 +155,5 @@ Credentials are stored securely in a local **SQLite database** (`users.db`) with
 | `GROQ_API_KEY` error | Add valid key to `backend/.env` |
 | Port 8000 already in use | Kill the process using port 8000 or change the port in `start-backend.bat` |
 | Port 3000 already in use | Kill the process using port 3000 |
-| Login/Signup not working | Make sure the backend is running on port 8000 |
+| PDF text not extracted | Make sure you upload a digital PDF, not a scanned image file |
 | `users.db` missing | It's created automatically on first backend startup — just restart the backend |
